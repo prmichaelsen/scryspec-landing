@@ -695,18 +695,18 @@
     <div class="case-grid">
       <div class="case">
         <div class="label">Marker corpus</div>
-        <p class="stat">2,707</p>
-        <p class="note">curated <code>@scry.entry</code> markers across 10,115 indexed files. 2,674 files carry their own marker; the remainder are body-indexed only.</p>
+        <p class="stat">15,211</p>
+        <p class="note">curated <code>@scry.entry</code> markers across 25,198 indexed files. 15,050 files carry their own marker; the remainder are body-indexed only.</p>
       </div>
       <div class="case">
         <div class="label">Searchable surface</div>
-        <p class="stat">17,663</p>
-        <p class="note">tags on the corpus (3,716 unique), plus 8,415 seeded questions and 1,174 distinct <code>topic:</code> classifiers &mdash; each one a query an agent already shaped against future-itself.</p>
+        <p class="stat">100,188</p>
+        <p class="note">tags on the corpus (12,213 unique), plus 44,316 seeded questions and 3,902 distinct <code>topic:</code> classifiers &mdash; each one a query an agent already shaped against future-itself.</p>
       </div>
       <div class="case">
         <div class="label">Authoring throughput</div>
         <p class="stat">198</p>
-        <p class="note">markers minted by reflection&rsquo;s sessions on a single day (2026-05-19). The graph grows by the work the system does, not by a separate documentation pass.</p>
+        <p class="note">peak markers minted in a single day (2026-05-19). By December 2026 the corpus had reached 15,211 &mdash; compounding with every session, never requiring a separate documentation pass.</p>
       </div>
     </div>
 
@@ -714,17 +714,18 @@
     <table class="dist">
       <thead><tr><th>kind</th><th style="text-align:right">count</th><th>what it is</th></tr></thead>
       <tbody>
-        <tr><td class="k">report</td>    <td class="n">2,013</td><td class="k">session-report records &mdash; what happened in a session and why</td></tr>
-        <tr><td class="k">internal</td>  <td class="n">267</td>  <td class="k">runtime fixtures &mdash; track session files, control surfaces, contracts</td></tr>
-        <tr><td class="k">design</td>    <td class="n">127</td>  <td class="k">current-truth design docs</td></tr>
-        <tr><td class="k">pattern</td>   <td class="n">107</td>  <td class="k">canonical recipes &mdash; &ldquo;the way to do Z&rdquo;</td></tr>
-        <tr><td class="k">spec</td>      <td class="n">54</td>   <td class="k">authoritative contracts</td></tr>
-        <tr><td class="k">research</td>  <td class="n">41</td>   <td class="k">findings + sources from investigation sessions</td></tr>
-        <tr><td class="k">code</td>      <td class="n">40</td>   <td class="k">code-file markers</td></tr>
-        <tr><td class="k">task</td>      <td class="n">24</td>   <td class="k">discrete work items</td></tr>
-        <tr><td class="k">lesson</td>    <td class="n">22</td>   <td class="k">&ldquo;I tried X, here&rsquo;s why it failed&rdquo;</td></tr>
-        <tr><td class="k">audit</td>     <td class="n">7</td>    <td class="k">conformance audits</td></tr>
-        <tr><td class="k">milestone</td> <td class="n">4</td>    <td class="k">phase markers</td></tr>
+        <tr><td class="k">report</td>    <td class="n">13,223</td><td class="k">session-report records &mdash; what happened in a session and why</td></tr>
+        <tr><td class="k">internal</td>  <td class="n">808</td>  <td class="k">runtime fixtures &mdash; track session files, control surfaces, contracts</td></tr>
+        <tr><td class="k">code</td>      <td class="n">339</td>  <td class="k">code-file markers</td></tr>
+        <tr><td class="k">research</td>  <td class="n">218</td>  <td class="k">findings + sources from investigation sessions</td></tr>
+        <tr><td class="k">design</td>    <td class="n">197</td>  <td class="k">current-truth design docs</td></tr>
+        <tr><td class="k">pattern</td>   <td class="n">163</td>  <td class="k">canonical recipes &mdash; &ldquo;the way to do Z&rdquo;</td></tr>
+        <tr><td class="k">spec</td>      <td class="n">147</td>  <td class="k">authoritative contracts</td></tr>
+        <tr><td class="k">lesson</td>    <td class="n">52</td>   <td class="k">&ldquo;I tried X, here&rsquo;s why it failed&rdquo;</td></tr>
+        <tr><td class="k">task</td>      <td class="n">35</td>   <td class="k">discrete work items</td></tr>
+        <tr><td class="k">audit</td>     <td class="n">13</td>   <td class="k">conformance audits</td></tr>
+        <tr><td class="k">goal</td>      <td class="n">7</td>    <td class="k">long-horizon outcome targets</td></tr>
+        <tr><td class="k">milestone</td> <td class="n">7</td>    <td class="k">phase markers</td></tr>
       </tbody>
     </table>
     <p class="source">Source: <code>reflection</code> &mdash; the 100+ track autonomous substrate that developed and runs scry. Numbers are a live snapshot at deploy time.</p>
@@ -840,11 +841,11 @@ scry init</pre></div>
 <section id="spec">
   <div class="narrow">
     <h2>The spec</h2>
-    <p><strong>scry-spec v1.1</strong> &mdash; the versioned Scry Marker Contract. Defines the three marker kinds (<code>@scry.entry</code>, <code>@scry.anchor</code>, <code>@scry.bind</code>), the required and optional fields, and the resolution rules for binding references. Versioned independently from any implementation.</p>
+    <p><strong>scry-spec v1.2</strong> &mdash; the versioned Scry Marker Contract. Defines the three marker kinds (<code>@scry.entry</code>, <code>@scry.anchor</code>, <code>@scry.bind</code>), the required and optional fields, and the resolution rules for binding references. Versioned independently from any implementation.</p>
 
     <p class="pull">SQL is scry&rsquo;s answer, not the spec&rsquo;s mandate &mdash; scry-spec defines the marker; scry is the implementation that makes it queryable. A different implementation could index the same marker corpus into embeddings and serve recall by similarity; RAG, in that sense, is a possible implementation of the marker contract rather than a peer alternative to it.</p>
 
-    <p><a href="https://github.com/prmichaelsen/scry-spec">Read scry-spec v1.1 &rarr;</a></p>
+    <p><a href="https://github.com/prmichaelsen/scry-spec">Read scry-spec v1.2 &rarr;</a></p>
   </div>
 </section>
 
