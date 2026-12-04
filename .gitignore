@@ -6,3 +6,7 @@ node_modules/
 .env.*
 # reflection runtime artifact — leaks in when the substrate links this repo
 agent/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
